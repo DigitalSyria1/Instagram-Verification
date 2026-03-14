@@ -1,0 +1,340 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>رقميات سوريا</title>
+
+<style>
+
+body{
+font-family:Tahoma;
+margin:0;
+background:#0f172a;
+color:#e5e7eb
+}
+
+header{
+background:#020617;
+padding:30px;
+text-align:center
+}
+
+.container{
+max-width:800px;
+margin:auto;
+padding:20px
+}
+
+.card{
+background:#1e293b;
+padding:20px;
+border-radius:12px;
+margin-bottom:20px
+}
+
+input,select{
+width:100%;
+padding:12px;
+margin-top:10px;
+border-radius:8px;
+border:1px solid #334155;
+background:#020617;
+color:white
+}
+
+button{
+padding:12px;
+margin-top:10px;
+border:none;
+border-radius:8px;
+cursor:pointer
+}
+
+.whatsapp{
+background:#16a34a;
+color:white
+}
+
+.telegram{
+background:#0284c7;
+color:white
+}
+
+#reviewsBox{
+max-height:400px;
+overflow-y:auto;
+display:flex;
+flex-direction:column;
+gap:8px
+}
+
+.review{
+background:#0f172a;
+padding:10px;
+border-radius:8px;
+display:flex;
+justify-content:space-between
+}
+
+.heart{
+cursor:pointer
+}
+
+.ratingBox{
+background:#0f172a;
+padding:15px;
+border-radius:10px;
+margin-bottom:15px
+}
+
+.bar{
+height:6px;
+background:#1e293b;
+border-radius:6px;
+overflow:hidden;
+margin:4px 0 10px 0
+}
+
+.fill{
+height:6px;
+background:#38bdf8
+}
+
+footer{
+text-align:center;
+padding:30px;
+color:#94a3b8
+}
+
+</style>
+</head>
+
+<body>
+
+<header>
+<h1>رقميات سوريا</h1>
+<p style="color:#38bdf8;margin-top:8px">خدمة توثيق حساب انستقرام</p>
+</header>
+
+<div class="container">
+
+<div class="card">
+
+<h2>طلب توثيق حساب انستقرام</h2>
+
+<p>ضع يوزر حسابك انستقرام هنا</p>
+<input id="instaUser" placeholder="يوزر الانستقرام">
+
+<p>اختر مدة التوثيق</p>
+
+<select id="plan">
+<option>شهري 10 دولار</option>
+<option>3 اشهر 25 دولار</option>
+<option>سنوي 45 دولار</option>
+</select>
+
+<p style="margin-top:10px;color:#94a3b8">
+ارسل عبر واتس اب او تلجرام للتوثيق<br>
+الدفع فقط شام كاش
+</p>
+
+<button class="whatsapp" onclick="sendWhatsApp()">ارسال عبر واتساب</button>
+<button class="telegram" onclick="sendTelegram()">ارسال عبر تلجرام</button>
+
+</div>
+
+<div class="card">
+
+<h2>آراء العملاء</h2>
+
+<div class="ratingBox">
+
+<b style="color:#38bdf8">⭐ متوسط التقييم 4.9 / 5</b>
+<p style="margin-top:5px">💬 1005 تعليق</p>
+
+<div>
+
+5 ⭐⭐⭐⭐⭐ — 890
+<div class="bar"><div class="fill" style="width:90%"></div></div>
+
+4 ⭐⭐⭐⭐ — 82
+<div class="bar"><div class="fill" style="width:25%"></div></div>
+
+3 ⭐⭐⭐ — 18
+<div class="bar"><div class="fill" style="width:8%"></div></div>
+
+2 ⭐⭐ — 9
+<div class="bar"><div class="fill" style="width:4%"></div></div>
+
+1 ⭐ — 6
+<div class="bar"><div class="fill" style="width:2%"></div></div>
+
+</div>
+
+</div>
+
+<div id="reviewsBox"></div>
+
+<h3 style="margin-top:20px">اكتب رأيك</h3>
+
+<input id="name" placeholder="اسمك">
+<input id="city" placeholder="المدينة">
+
+<select id="rate">
+<option value="5">⭐⭐⭐⭐⭐</option>
+<option value="4">⭐⭐⭐⭐</option>
+<option value="3">⭐⭐⭐</option>
+<option value="2">⭐⭐</option>
+<option value="1">⭐</option>
+</select>
+
+<input id="text" placeholder="اكتب رأيك">
+
+<button onclick="addReview()">ارسال التقييم</button>
+
+</div>
+
+</div>
+
+<footer>
+
+<p>© جميع الحقوق محفوظة — oday abdala</p>
+
+<p>
+<a href="https://t.me/DigitalSyria1" style="color:#38bdf8">قناة تلجرام</a>
+</p>
+
+</footer>
+
+<script>
+
+function sendWhatsApp(){
+
+let user=document.getElementById("instaUser").value
+let plan=document.getElementById("plan").value
+
+let message=`يوزر الانستقرام: ${user}
+
+مدة التوثيق: ${plan}`
+
+let url="https://wa.me/905375455359?text="+encodeURIComponent(message)
+
+window.open(url,"_blank")
+
+}
+
+function sendTelegram(){
+window.open("https://t.me/DigitalSyria11","_blank")
+}
+
+const names=["محمد","رامي","ليث","احمد","سامر","علي","نور","جمال","فراس","حسن"]
+const cities=["دمشق","حلب","حمص","حماة","اللاذقية","طرطوس","درعا"]
+
+const words1=["الخدمة","التوثيق","الشغل","التعامل"]
+const words2=["كان","طلع","عنجد"]
+const words3=["كتير منيح","مرتب","سريع"]
+const words4=["وانصح الكل","والنتيجة كانت ممتازة","والحساب توثق"]
+
+let bigLikes=0
+
+function makeText(){
+return words1[Math.random()*words1.length|0]+" "+
+words2[Math.random()*words2.length|0]+" "+
+words3[Math.random()*words3.length|0]+" "+
+words4[Math.random()*words4.length|0]
+}
+
+function getLikes(){
+
+if(bigLikes<8){
+bigLikes++
+return Math.floor(1000+Math.random()*3000)
+}
+
+return Math.floor(Math.random()*10)
+
+}
+
+function generateReviews(){
+
+let box=document.getElementById("reviewsBox")
+
+for(let i=0;i<100;i++){
+
+let name=names[Math.random()*names.length|0]
+let city=cities[Math.random()*cities.length|0]
+let text=makeText()
+let like=getLikes()
+
+let rate=Math.random()<0.8?5:4
+let stars="⭐".repeat(rate)
+
+let div=document.createElement("div")
+div.className="review"
+
+div.innerHTML=`
+<div>
+<b>${name} ${city}</b><br>
+${stars}<br>
+${text}
+</div>
+
+<div>
+<div class="heart" onclick="like(this)">❤️</div>
+<div>${like}</div>
+</div>
+`
+
+box.appendChild(div)
+
+}
+
+}
+
+function like(el){
+
+if(el.classList.contains("liked")) return
+
+let num=el.nextElementSibling
+num.innerText=parseInt(num.innerText)+1
+el.classList.add("liked")
+
+}
+
+function addReview(){
+
+let name=document.getElementById("name").value
+let city=document.getElementById("city").value
+let text=document.getElementById("text").value
+let rate=document.getElementById("rate").value
+
+let stars="⭐".repeat(rate)
+
+let div=document.createElement("div")
+div.className="review"
+
+div.innerHTML=`
+<div>
+<b>${name} ${city}</b><br>
+${stars}<br>
+${text}
+</div>
+
+<div>
+<div class="heart" onclick="like(this)">❤️</div>
+<div>0</div>
+</div>
+`
+
+document.getElementById("reviewsBox").prepend(div)
+
+}
+
+window.onload=generateReviews
+
+</script>
+
+</body>
+</html>
